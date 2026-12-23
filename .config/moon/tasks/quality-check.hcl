@@ -7,6 +7,7 @@ tasks = {
       "unified:verify",
       "unified:yii-lint-check",
       "unified:yii-format-check",
+      "unified:i18n-check",
     ]
     options = {
       cache = false
@@ -18,26 +19,26 @@ tasks = {
       cache = false
     }
   }
-  "yii-install-check-dependencies" = {
-    script = "bash .config/tasks/yii.sh install"
+  "yii-install-dependencies" = {
+    script = "source .config/container/php.sh && cd src && install_php_dependencies"
     options = {
       cache    = false
       priority = "high"
     }
   }
   "yii-lint-check" = {
-    script = "bash .config/tasks/yii.sh lint --use-installed"
+    script = "bash .config/tasks/yii-lint.sh --use-installed"
     deps = [
-      "unified:yii-install-check-dependencies",
+      "unified:yii-install-dependencies",
     ]
     options = {
       cache = false
     }
   }
   "yii-format-check" = {
-    script = "bash .config/tasks/yii.sh format:check --use-installed"
+    script = "bash .config/tasks/yii-format.sh check --use-installed"
     deps = [
-      "unified:yii-install-check-dependencies",
+      "unified:yii-install-dependencies",
     ]
     options = {
       cache = false
