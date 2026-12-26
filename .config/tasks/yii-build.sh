@@ -25,7 +25,7 @@ cd "$stage/app"
 
 mkdir -p public/assets runtime
 
-run_composer validate --no-check-publish
+check_php_dependencies
 
 run_composer install --no-interaction --no-progress --prefer-dist --no-dev --optimize-autoloader
 

@@ -47,14 +47,14 @@ url = "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanne
 url_api = "https://api.github.com/repos/google/osv-scanner/releases/assets/726165286"
 
 [[tools."aqua:hadolint/hadolint"]]
-version = "2.16.1"
+version = "2.17.0"
 backend = "aqua:hadolint/hadolint"
-specifiers = ["2.16.1"]
+specifiers = ["2.17.0"]
 
 [tools."aqua:hadolint/hadolint"."platforms.linux-x64"]
-checksum = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529322"
+checksum = "sha256:f6b18723466c74b16396a3d9a7018a7822592978a7246ddb6f4e2de1357706b3"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.17.0/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/901831763"
 provenance = "github-attestations"
 
 [[tools."aqua:hashicorp/packer"]]
@@ -132,13 +132,13 @@ url_api = "https://api.github.com/repos/zizmorcore/zizmor/releases/assets/780655
 provenance = "github-attestations"
 
 [[tools.node]]
-version = "24.24.0"
+version = "26.15.1"
 backend = "core:node"
-specifiers = ["24.24.0"]
+specifiers = ["26.15.1"]
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937"
-url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz"
+checksum = "sha256:1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz"
 
 [[tools."npm:@ast-grep/cli"]]
 version = "0.51.4"
@@ -159,22 +159,25 @@ specifiers = ["2.6.11"]
 repository = "github.com/biomejs/biome"
 
 [[tools."npm:jscpd"]]
-version = "5.4.3"
-aube = { path = "locks/npm-jscpd/5.4.3", digest = "sha256:2e1793140644f9a9aabf23cce4c37111bd06e8caecc5dc9dcdf8fb11de793713" }
+version = "5.4.4"
+aube = { path = "locks/npm-jscpd/5.4.4", digest = "sha256:06b46d1d1930c11adbd58b50794c2d3274910bfaaa803f8ca38b3c5fb873e2ff" }
 backend = "npm:jscpd"
-specifiers = ["5.4.3"]
+specifiers = ["5.4.4"]
+
+[tools."npm:jscpd".provenance]
+repository = "github.com/kucherenko/jscpd"
 
 [[tools."npm:knip"]]
-version = "6.56.0"
-aube = { path = "locks/npm-knip/6.56.0", digest = "sha256:bcda5cf14df0d05a54c0e711ce48cb643935c105a8cc55a6200686453026dd67" }
+version = "6.56.2"
+aube = { path = "locks/npm-knip/6.56.2", digest = "sha256:19abf4f8bd1e0c6030a4ca597f79c8a002fa2d6dbf0637c051a351b5636bdb6a" }
 backend = "npm:knip"
-specifiers = ["6.56.0"]
+specifiers = ["6.56.2"]
 
 [[tools."npm:markdownlint-cli2"]]
-version = "0.24.2"
-aube = { path = "locks/npm-markdownlint-cli2/0.24.2", digest = "sha256:c20e27dd74bda01d5ebc133f90fe6848197d4a2587d83f9eeea5c0f7a1916a93" }
+version = "0.25.0"
+aube = { path = "locks/npm-markdownlint-cli2/0.25.0", digest = "sha256:190148a2d83bce0a37503a44e4b20065e36988d45cebd10369d40474d9addb33" }
 backend = "npm:markdownlint-cli2"
-specifiers = ["0.24.2"]
+specifiers = ["0.25.0"]
 
 [[tools."npm:prettier"]]
 version = "3.10.3"
@@ -183,10 +186,13 @@ backend = "npm:prettier"
 specifiers = ["3.10.3"]
 
 [[tools."npm:stylelint"]]
-version = "16.26.1"
-aube = { path = "locks/npm-stylelint/16.26.1", digest = "sha256:a6d1ac8b5e062e9c35a885e70997e97a163bf526af47d7fab1f51751ff61be98" }
+version = "18.2.0"
+aube = { path = "locks/npm-stylelint/18.2.0", digest = "sha256:4483207ce2dd3636a2166eb5998cb74303d14e2d0a347a78036cfb94917450b0" }
 backend = "npm:stylelint"
-specifiers = ["16.26.1"]
+specifiers = ["18.2.0"]
+
+[tools."npm:stylelint".provenance]
+repository = "github.com/stylelint/stylelint"
 
 [[tools."pipx:pyflakes"]]
 version = "4.1.0"
@@ -217,12 +223,12 @@ url = "https://github.com/astral-sh/python-build-standalone/releases/download/20
 provenance = "github-attestations"
 
 [[tools.uv]]
-version = "0.13.15"
+version = "0.14.0"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.13.15"]
+specifiers = ["0.14.0"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:0bfe1e1319fcf977189b2cae1e39de6525f9412714a580b5c6d209d03e7dceab"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/869648597"
+checksum = "sha256:5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898258101"
 provenance = "github-attestations"

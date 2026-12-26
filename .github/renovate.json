@@ -7,6 +7,9 @@
   ],
   "automerge": false,
   "minimumReleaseAge": "7 days",
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "branchConcurrentLimit": 0,
   "platformAutomerge": false,
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
@@ -44,7 +47,7 @@
       },
       "constraints": {
         "python": "<3.16",
-        "uv": "0.13.15"
+        "uv": "0.14.0"
       }
     },
     {
@@ -62,14 +65,61 @@
       "matchPackageNames": ["uv", "astral-sh/uv"],
       "groupName": "UV toolchain",
       "minimumGroupSize": 2
+    },
+    {
+      "matchManagers": ["mise", "custom.regex"],
+      "matchPackageNames": [
+        "google/osv-scanner",
+        "aqua:google/osv-scanner",
+        "ghcr.io/google/osv-scanner-action"
+      ],
+      "groupName": "OSV Scanner and Reporter",
+      "minimumGroupSize": 2
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "matchManagers": ["composer"],
+      "matchPackageNames": ["php", "containerbase/php-prebuild"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["dunglas/frankenphp"],
+      "matchFileNames": ["src/container/Containerfile"],
+      "versioning": "regex:^1-php(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-bookworm$",
+      "separateMinorPatch": true,
+      "separateMultipleMinor": true,
+      "separateMultipleMajor": true,
+      "prCreation": "immediate",
+      "automerge": false,
+      "postUpgradeTasks": {
+        "commands": ["python -I -B /unified-bootstrap/php_version.py --sync"],
+        "fileFilters": ["src/composer.json", "src/composer.lock"],
+        "executionMode": "branch",
+        "installTools": {
+          "python": {}
+        }
+      }
     }
   ],
   "composer": {
     "constraints": {
-      "php": "8.4"
+      "composer": "^2.11"
     },
+    "composerIgnorePlatformReqs": ["ext-*", "lib-*"],
+    "constraintsFiltering": "none",
+    "prCreation": "immediate",
+    "separateMinorPatch": true,
+    "separateMultipleMinor": true,
+    "separateMultipleMajor": true,
+    "postUpdateOptions": ["composerWithAll"],
     "lockFileMaintenance": {
-      "enabled": true
+      "enabled": true,
+      "automerge": false
     }
   },
   "mise": {
@@ -98,16 +148,6 @@
       "depNameTemplate": "debian-13-generic-amd64",
       "datasourceTemplate": "custom.debian-cloud-image",
       "versioningTemplate": "regex:^(?<major>\\d{8})-(?<minor>\\d+)$"
-    },
-    {
-      "customType": "regex",
-      "description": "Yii PHP toolchain image",
-      "managerFilePatterns": ["/^\\.config\\/container\\/php\\.sh$/"],
-      "matchStrings": [
-        "(?<depName>yiisoftware\\/yii-php):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]{64})"
-      ],
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker"
     },
     {
       "customType": "regex",
@@ -156,6 +196,18 @@
       "packageNameTemplate": "astral-sh/uv",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Official OSV Reporter image",
+      "managerFilePatterns": [
+        "/^\\.config\\/quality\\/dependency_regression\\.py$/"
+      ],
+      "matchStrings": [
+        "(?<depName>ghcr\\.io/google/osv-scanner-action):(?<currentValue>v\\d+\\.\\d+\\.\\d+)@(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker"
     }
   ],
   "customDatasources": {

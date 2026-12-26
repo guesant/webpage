@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: 2026 Gabriel R. Antunes
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
-# Lobby
+# Webpage
 
 Aplicação Yii3 com Bootstrap 5 e PostgreSQL. O ambiente local roda em uma VM Lima.
 
@@ -49,8 +49,8 @@ em `.config/lima/toolchain.env`.
 ## Primeira vez
 
 ```bash
-git clone https://github.com/guesant/lobby.git
-cd lobby
+git clone https://github.com/guesant/webpage.git
+cd webpage
 ./tatu vm setup
 ```
 
@@ -100,3 +100,45 @@ absoluto para `tatu`.
 ## Atualizações de dependências
 
 O workflow do Renovate usa o arquivo [de configuração](.github/renovate.json).
+
+### Versão do PHP
+
+O estágio `base` de `src/container/Containerfile` define a imagem PHP
+com versão completa e digest. Desenvolvimento, produção e a toolchain
+de CI derivam dessa mesma imagem. O requisito exato em
+`src/composer.json` é o espelho necessário para o Composer, e o Rector
+infere a versão desse requisito.
+
+O Renovate atualiza apenas a imagem para mudar a versão do PHP. Um comando
+pós-atualização sincroniza o requisito exato do Composer e regenera o lockfile
+com o PHP selecionado. Primeiro tenta manter todas as versões bloqueadas.
+Se houver conflito de resolução, tenta novamente com mudanças mínimas e
+restrições temporárias que impedem aumentos de major e downgrades de
+pacotes já bloqueados, inclusive transitivos e de desenvolvimento.
+O manifesto não tem suas restrições de bibliotecas ampliadas. Se não houver
+uma solução compatível, o sincronizador restaura os arquivos e falha.
+O CI valida as extensões reais da imagem e rejeita qualquer divergência.
+As bibliotecas PHP continuam recebendo atualizações pelo gerenciador nativo
+do Composer, com mudanças mínimas e resolução conjunta de dependências.
+Renovate propõe séries intermediárias independentes, inclusive incompatíveis,
+sem aguardar aprovação do CI para abrir o PR. As branches são reavaliadas
+quando ficam atrás da branch base. Os limites de criação de PRs continuam
+aplicáveis. Atualizações do PHP e majors explícitas exigem revisão manual.
+
+O Composer 2.11 aplica o cooldown de sete dias. O Asset Packagist não é
+obrigado a fornecer data de publicação, por isso o CI bloqueia versões novas
+ou alteradas sem data verificável nos PRs do Renovate. Também bloqueia
+downgrades e majors incidentais, inclusive na manutenção do lockfile.
+Majors diretas com requisito alterado e sem mudança do PHP podem ser
+revisadas manualmente. Migrações que exigem outras majors ou metadados
+indisponíveis devem ser avaliadas em uma branch manual. O CI continua
+validando todos os requisitos reais de plataforma, sem exceção para PHP.
+A resolução auxiliar ignora apenas extensões e bibliotecas de sistema.
+
+```bash
+./tatu tasks php-version-check
+```
+
+Essa tarefa valida a versão declarada, o lockfile, o PHP CLI, o PHP
+embarcado no FrankenPHP e os requisitos reais de plataforma. Não aceita
+outra versão de patch, nem uma faixa de versões do PHP.
