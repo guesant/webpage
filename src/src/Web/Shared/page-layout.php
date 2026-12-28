@@ -96,12 +96,7 @@ if ($customFooter === $emptyRegion) {
 <?php $this->endBody() ?>
 <?php if (Environment::isDev() && Environment::appDebug()) { ?>
     <div id="yii-dev-toolbar"></div>
-    <script>
-        window.YiiDevPanelToolbarWidget = {config: {containerId: "yii-dev-toolbar", options: {
-            router: {basename: "", useHashRouter: false},
-            backend: {baseUrl: location.origin, usePreferredUrl: true}
-        }}};
-    </script>
+    <script src="/dev-toolbar.js"></script>
     <script type="module" src="/_yii/toolbar/bundle.js"></script>
 <?php } ?>
 </body>
