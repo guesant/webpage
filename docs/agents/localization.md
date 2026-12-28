@@ -65,14 +65,14 @@ keep it out of commits.
 Register only the matching language column. A mismatched path returns 404.
 Generate links through PortalRoute and use the published translation slug.
 
-| en-US | pt-BR |
-| --- | --- |
-| /me | /sobre |
-| /resume | /curriculo |
-| /design-guide | /guia-de-design |
-| /follow/ | /acompanhe/ |
-| /posts/ | /publicacoes/ |
-| /posts/{slug}/ | /publicacoes/{slug}/ |
+| en-US          | pt-BR                  |
+| -------------- | ---------------------- |
+| /me            | /sobre                 |
+| /resume        | /curriculo             |
+| /design-guide  | /guia-de-design        |
+| /follow/       | /acompanhe/            |
+| /posts/        | /publicacoes/          |
+| /posts/{slug}/ | /publicacoes/{slug}/   |
 | /posts/page/1/ | /publicacoes/pagina/1/ |
 
 Keep feed filenames stable under the localized directory.
