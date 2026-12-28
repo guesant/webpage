@@ -1,0 +1,63 @@
+<?php
+// Each line is an independent statement. The comment gives the diagnostic count.
+0 | const MAX_ATTEMPTS = 3;
+0 | enum State: string { case Pending = 'pending'; }
+0 | $separator = '/';
+0 | $response->withStatus(\Yiisoft\Http\Status::FORBIDDEN);
+0 | $fixture = ['nested' => [42, -5]];
+0 | $this->assertSame(403, $actual);
+0 | if ($state === State::Pending && $tries < MAX_ATTEMPTS) {}
+1 | if ($tries >= 3) {}
+1 | if ($state === 'pending') {}
+1 | return $config['flag'];
+1 | $this->assertSame($expected, lookup('pending'));
+1 | $value = 'pending';
+1 | return 0;
+1 | return -1;
+1 | return 1.5e-3;
+1 | return '03';
+2 | return [0xFF, 0b10];
+2 | return "prefix $name suffix";
+2 | return match ($status) { 'pending' => 1, default => null };
+1 | #[Route(path: '/')] class Example {}
+1 | return new class { public int $limit = 5; };
+1 | return static function ($limit = 5) {};
+2 | return 'a' . 'b';
+1 | /* @psalm-suppress MagicLiteral */ return 7;
+1 | $fixture = ['nested' => [lookup(5)]];
+1 | return <<<TEXT
+hello
+TEXT;
+1 | return <<<'TEXT'
+hello
+TEXT;
+1 | $message = "prefix $name";
+1 | $threshold = min(3, $maximum);
+1 | $fixture = ['status' => $state === 'pending'];
+1 | $this->assertSame(actual: $actual, expected: 7);
+1 | $this->assertSame(200, 403);
+1 | $this->assertSame(200, $status === 403);
+1 | return foo(limit: 3);
+1 | return $id === '';
+0 | return true;
+0 | return null;
+0 | return [];
+1 | const VALUE = 'pending';
+1 | class Retry { private const NUMBER = 3; }
+1 | $Data = 3;
+0 | class Retry { private const MAX_ATTEMPTS = 3; }
+1 | for ($attempt = 0; $attempt < MAX_ATTEMPTS; ++$attempt) {}
+1 | return $records[0];
+1 | return $status === -1;
+1 | return $status === 0;
+1 | return $status === 1;
+0 | $minimumTemperatureCelsius = -3.5;
+0 | $positiveOffset = +2;
+1 | $limit = -lookup(3);
+1 | $service->assertSame('pending', $state);
+1 | $service->seeResponseCodeIs(403);
+1 | $this->assertSame(...[403]);
+1 | return $config?->get('timeout');
+1 | return $config[<<<'KEY'
+timeout
+KEY];
