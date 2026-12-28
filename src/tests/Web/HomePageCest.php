@@ -10,9 +10,20 @@ final class HomePageCest
 {
     public function base(WebTester $I): void
     {
-        $I->wantTo('home page works.');
-        $I->amOnPage('/');
-        $I->expectTo('see page home.');
-        $I->see('Hello!');
+        $homePath = '/';
+        $headingSelector = 'h1';
+        $expectedBrand = 'Guesant';
+        $blogLink = 'Blog';
+        $expectedBlogPath = '/en-US/posts/';
+
+        $I->amOnPage($homePath);
+        $I->see(
+            $expectedBrand,
+            $headingSelector,
+        );
+        $I->seeLink(
+            $blogLink,
+            $expectedBlogPath,
+        );
     }
 }

@@ -1,0 +1,340 @@
+/* The top gradient masks part of the grain over the matching base gradient. */
+:where(.surface-chrome, .surface-secondary, .surface-raised),
+.card,
+.dropdown-menu,
+.popover,
+.modal-content,
+.toast,
+.offcanvas {
+  background-color: var(--material-gradient-end);
+  background-image:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--material-gradient-start), transparent var(--grain-opacity)),
+      color-mix(in srgb, var(--material-gradient-end), transparent var(--grain-opacity))
+    ),
+    var(--material-noise),
+    linear-gradient(to bottom, var(--material-gradient-start), var(--material-gradient-end));
+  background-size: auto, var(--material-noise-scale), auto;
+  background-blend-mode: normal, var(--material-noise-blend), normal;
+  box-shadow: var(--material-elevation);
+  --material-gradient-start: color-mix(
+    in srgb,
+    var(--material-light) var(--material-gradient-strength),
+    var(--material-gradient-end)
+  );
+  --grain-opacity: var(--material-noise-opacity);
+}
+
+.surface-canvas {
+  background: var(--color-background);
+  box-shadow: var(--elevation-0);
+}
+
+.surface-chrome {
+  --bs-border-color: var(--header-border);
+  --material-light: var(--chrome-start);
+  --material-gradient-end: var(--header-background);
+  --material-elevation: var(--elevation-1);
+}
+
+.surface-footer {
+  --material-gradient-end: var(--footer-background);
+}
+
+.surface-secondary {
+  --material-light: var(--sidebar-background);
+  --material-gradient-end: var(--secondary-chrome-end);
+  --material-elevation: var(--material-highlight);
+  --grain-opacity: calc(var(--material-noise-opacity) / 2);
+}
+
+.surface-raised,
+.card,
+.dropdown-menu,
+.modal-content,
+.popover,
+.toast,
+.offcanvas {
+  --material-light: var(--raised-start);
+  --material-gradient-end: var(--card-background);
+  --material-elevation: var(--elevation-1);
+}
+
+.surface-raised {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.card {
+  --bs-card-border-radius: var(--radius-lg);
+  --bs-card-inner-border-radius: calc(var(--radius-lg) - var(--border-width));
+  --bs-card-cap-bg: var(--color-surface);
+}
+
+.dropdown-menu,
+.popover,
+.toast,
+.offcanvas {
+  --material-elevation: var(--elevation-3);
+}
+
+.modal-content {
+  --material-elevation: var(--elevation-4);
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-hover-bg: var(--color-surface);
+  --bs-dropdown-link-active-bg: var(--color-selection);
+  --bs-dropdown-link-active-color: var(--color-selection-text);
+}
+
+.popover {
+  --bs-popover-bg: var(--card-background);
+  --bs-popover-header-bg: var(--color-surface);
+}
+
+.toast {
+  --bs-toast-header-background-color: var(--color-surface);
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--color-text);
+  --bs-tooltip-color: var(--color-background);
+}
+
+.surface-inset,
+.article-body pre {
+  background-color: var(--input-background);
+  border: var(--border-width) solid var(--color-border);
+  border-top-color: var(--inset-edge);
+  border-radius: var(--radius-md);
+  box-shadow: var(--elevation-inset);
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+  --bs-border-color: var(--color-border-strong);
+
+  background-color: var(--input-background);
+  box-shadow: var(--elevation-inset);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--color-focus);
+  background-color: var(--input-background);
+  box-shadow: var(--elevation-inset);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--color-surface-raised);
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--aqua-700);
+  border-color: var(--color-accent);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--color-accent);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--color-accent);
+}
+
+.input-group-text {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+
+.btn,
+.surface-control {
+  background-image: linear-gradient(to bottom, var(--control-highlight), transparent);
+  box-shadow: var(--elevation-2);
+  --control-highlight: var(--material-highlight-color);
+}
+
+.surface-control {
+  background-color: var(--control-end);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.btn-primary {
+  --bs-btn-color: var(--color-on-accent);
+  --bs-btn-bg: var(--color-accent);
+  --bs-btn-border-color: var(--color-link);
+  --bs-btn-hover-color: var(--color-on-accent);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--color-accent), var(--color-link) 25%);
+  --bs-btn-hover-border-color: var(--color-link);
+  --bs-btn-active-color: var(--color-selection-text);
+  --bs-btn-active-bg: var(--color-selection);
+  --bs-btn-active-border-color: var(--color-link);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+  --control-highlight: rgb(255 255 255 / 5%);
+}
+
+.btn-outline-secondary,
+.btn-outline-primary {
+  --bs-btn-color: var(--color-text-secondary);
+  --bs-btn-bg: var(--button-background);
+  --bs-btn-border-color: var(--color-border-strong);
+  --bs-btn-hover-color: var(--color-text);
+  --bs-btn-hover-bg: var(--control-end);
+  --bs-btn-hover-border-color: var(--color-border-strong);
+  --bs-btn-active-color: var(--color-selection-text);
+  --bs-btn-active-bg: var(--color-selection);
+  --bs-btn-active-border-color: var(--color-link);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-border-color);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-link);
+  --bs-btn-border-color: var(--color-link);
+  --bs-btn-hover-border-color: var(--color-link);
+}
+
+.btn:first-child:active,
+:not(.btn-check) + .btn:active,
+.btn.active,
+.btn.show,
+.btn-check:checked + .btn,
+.btn-check:active + .btn {
+  background-image: none;
+  box-shadow: var(--elevation-inset);
+}
+
+.btn:disabled,
+.btn.disabled {
+  box-shadow: none;
+}
+
+.surface-selected,
+.nav-pills .nav-link.active,
+.list-group-item.active,
+.dropdown-item.active,
+.page-item.active .page-link {
+  color: var(--color-selection-text);
+  background-color: var(--color-selection);
+  border-color: var(--color-link);
+  box-shadow: inset 0 -2px currentcolor;
+  font-weight: var(--selection-weight);
+}
+
+.surface-selected {
+  border-radius: var(--radius-sm);
+}
+
+.nav-underline {
+  --bs-nav-underline-link-active-color: var(--color-link);
+}
+
+.nav-underline .nav-link.active {
+  border-bottom-color: var(--color-link);
+}
+
+.nav-tabs .nav-link.active {
+  --bs-nav-tabs-link-active-color: var(--color-selection-text);
+  --bs-nav-tabs-link-active-bg: var(--color-selection);
+
+  box-shadow: inset 0 2px currentcolor;
+  font-weight: var(--selection-weight);
+}
+
+.accordion {
+  --bs-accordion-active-color: var(--color-selection-text);
+  --bs-accordion-active-bg: var(--color-selection);
+}
+
+.accordion-button:not(.collapsed) {
+  font-weight: var(--selection-weight);
+}
+
+.card-header,
+.card-footer,
+.modal-header,
+.modal-footer,
+.offcanvas-header,
+.accordion-button.collapsed {
+  background-color: var(--color-surface);
+  box-shadow: var(--material-highlight);
+}
+
+.table {
+  --bs-table-striped-bg: var(--color-surface);
+  --bs-table-hover-bg: var(--color-surface-raised);
+}
+
+.badge {
+  --bs-badge-border-radius: var(--radius-xs);
+}
+
+.breadcrumb {
+  --bs-breadcrumb-item-active-color: var(--color-text-secondary);
+}
+
+hr {
+  color: var(--color-border);
+  opacity: 1;
+}
+
+::selection {
+  color: var(--color-selection-text);
+  background: var(--color-selection);
+}
+
+:focus-visible,
+.btn:focus-visible,
+.page-link:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.form-check-input:focus-visible,
+.accordion-button:focus-visible,
+.btn-check:focus-visible + .btn {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.btn-group .btn:focus-visible,
+.btn-check:focus-visible + .btn {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-focus: Highlight;
+  }
+
+  :where(.surface-chrome, .surface-secondary, .surface-raised),
+  .card,
+  .dropdown-menu,
+  .popover,
+  .toast,
+  .offcanvas,
+  .modal-content,
+  .btn {
+    background-image: none;
+  }
+
+  :is(.btn-check:checked + .btn, .surface-selected, .nav-link.active, .dropdown-item.active, .page-item.active .page-link) {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.btn-check:checked + .btn {
+  box-shadow: var(--elevation-inset), inset 0 -2px currentcolor;
+}
+
+.nav-underline.overflow-x-auto .nav-link:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}

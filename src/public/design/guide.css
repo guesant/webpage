@@ -1,0 +1,92 @@
+.guide-grid,
+.guide-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+}
+
+.guide-swatch {
+  display: block;
+  height: 2rem;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.guide-swatches code {
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.guide-sample {
+  display: grid;
+  min-height: 5rem;
+  place-items: center;
+  padding: 0.75rem;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.design-guide .guide-elevation-0 { --material-elevation: var(--elevation-0); }
+.design-guide .guide-elevation-1 { --material-elevation: var(--elevation-1); }
+.design-guide .guide-elevation-2 { --material-elevation: var(--elevation-2); }
+.design-guide .guide-elevation-3 { --material-elevation: var(--elevation-3); }
+.design-guide .guide-elevation-4 { --material-elevation: var(--elevation-4); }
+
+.guide-smooth { --grain-opacity: 0%; }
+.guide-fine { --material-noise-scale: 64px; }
+.guide-coarse { --material-noise-scale: 192px; }
+.guide-strong { --grain-opacity: 55%; }
+.guide-flat { --material-gradient-strength: 0%; }
+.design-guide .guide-unlit { --material-elevation: var(--shadow-low); }
+.design-guide .guide-deep { --material-elevation: var(--elevation-4); }
+.design-guide .guide-blue {
+  --material-light: var(--aqua-800);
+  --material-gradient-end: var(--aqua-900);
+
+  color: var(--neutral-0);
+}
+
+.swatch-neutral-0 { background-color: var(--neutral-0); }
+.swatch-neutral-50 { background-color: var(--neutral-50); }
+.swatch-neutral-100 { background-color: var(--neutral-100); }
+.swatch-neutral-200 { background-color: var(--neutral-200); }
+.swatch-neutral-300 { background-color: var(--neutral-300); }
+.swatch-neutral-400 { background-color: var(--neutral-400); }
+.swatch-neutral-500 { background-color: var(--neutral-500); }
+.swatch-neutral-600 { background-color: var(--neutral-600); }
+.swatch-neutral-700 { background-color: var(--neutral-700); }
+.swatch-neutral-800 { background-color: var(--neutral-800); }
+.swatch-neutral-900 { background-color: var(--neutral-900); }
+.swatch-graphite-0 { background-color: var(--graphite-0); }
+.swatch-graphite-50 { background-color: var(--graphite-50); }
+.swatch-graphite-100 { background-color: var(--graphite-100); }
+.swatch-graphite-200 { background-color: var(--graphite-200); }
+.swatch-graphite-300 { background-color: var(--graphite-300); }
+.swatch-graphite-400 { background-color: var(--graphite-400); }
+.swatch-graphite-500 { background-color: var(--graphite-500); }
+.swatch-graphite-600 { background-color: var(--graphite-600); }
+.swatch-graphite-700 { background-color: var(--graphite-700); }
+.swatch-graphite-800 { background-color: var(--graphite-800); }
+.swatch-graphite-900 { background-color: var(--graphite-900); }
+.swatch-aqua-50 { background-color: var(--aqua-50); }
+.swatch-aqua-100 { background-color: var(--aqua-100); }
+.swatch-aqua-200 { background-color: var(--aqua-200); }
+.swatch-aqua-300 { background-color: var(--aqua-300); }
+.swatch-aqua-400 { background-color: var(--aqua-400); }
+.swatch-aqua-500 { background-color: var(--aqua-500); }
+.swatch-aqua-600 { background-color: var(--aqua-600); }
+.swatch-aqua-700 { background-color: var(--aqua-700); }
+.swatch-aqua-800 { background-color: var(--aqua-800); }
+.swatch-aqua-900 { background-color: var(--aqua-900); }
+.swatch-color-background { background-color: var(--color-background); }
+.swatch-color-text { background-color: var(--color-text); }
+.swatch-color-text-secondary { background-color: var(--color-text-secondary); }
+.swatch-color-text-muted { background-color: var(--color-text-muted); }
+.swatch-color-link { background-color: var(--color-link); }
+.swatch-color-accent { background-color: var(--color-accent); }
+.swatch-color-border { background-color: var(--color-border); }
+.swatch-color-border-subtle { background-color: var(--color-border-subtle); }
+.swatch-color-border-strong { background-color: var(--color-border-strong); }
+.swatch-color-focus { background-color: var(--color-focus); }
+.swatch-color-selection { background-color: var(--color-selection); }

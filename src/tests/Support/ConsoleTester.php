@@ -31,8 +31,15 @@ class ConsoleTester extends \Codeception\Actor
 
     public function runApp(?string $parameters = null): void
     {
+        $projectDepth = 2;
+        $consoleEntry = '/yii';
+        $noArguments = '';
+        $argumentSeparator = ' ';
         $this->runShellCommand(
-            dirname(__DIR__, 2) . '/yii' . ($parameters === null ? '' : (' ' . $parameters)),
+            dirname(
+                __DIR__,
+                $projectDepth,
+            ) . $consoleEntry . ($parameters === null ? $noArguments : $argumentSeparator . $parameters),
         );
     }
 }
