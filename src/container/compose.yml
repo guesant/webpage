@@ -35,6 +35,23 @@ services:
 
       retries: 10
 
+  redis:
+
+    image: redis:8.4-alpine@sha256:9b74c5d0f445d8a0be8522bcb638c93a6c31dbc7c2d69c4dac4a74ee5f02126a
+
+    healthcheck:
+
+      test:
+        - CMD
+        - redis-cli
+        - ping
+
+      interval: 5s
+
+      timeout: 3s
+
+      retries: 10
+
 volumes:
 
   caddy_data:

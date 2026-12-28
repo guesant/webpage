@@ -96,3 +96,11 @@ check_php_dependencies() {
   run_composer check-platform-reqs --lock
 
 }
+
+install_php_dependencies() {
+
+  check_php_dependencies || return
+
+  run_composer install --no-interaction --no-progress --prefer-dist
+
+}

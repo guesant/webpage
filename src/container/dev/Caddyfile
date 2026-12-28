@@ -12,8 +12,17 @@
 
 {$SERVER_NAME::80} {
     encode zstd br gzip
-    php_server {
-        try_files {path} index.php
-        root /app/public
+    handle_path /_yii/* {
+        root * /opt/yii-dev-panel
+        file_server
+    }
+    handle /dex/* {
+        reverse_proxy dex:5556
+    }
+    handle {
+        php_server {
+            try_files {path} index.php
+            root /app/public
+        }
     }
 }

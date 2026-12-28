@@ -28,7 +28,11 @@ services:
 
     env_file:
 
+      - path: ./test/defaults.env
+
       - path: ./test/.env
+
+        required: false
 
       - path: ./test/override.env
 

@@ -30,6 +30,23 @@ COPY --from=composer /composer /usr/bin/composer
 #
 
 FROM toolchain AS dev
+ADD --checksum=sha256:f6eff1f0471aef4e619a9f927e3956c0b6c0fccac490f5fae19773d065e14051 https://codeload.github.com/yiisoft/yii-dev-panel/tar.gz/53e2d4da7ece69d9167afe6c2ef8d17cdb942863 /tmp/panel.tar.gz
+ADD --checksum=sha256:3e4c2bb3cbd884653f96a7d3f7db5ecff3543d54d7fe7656a770e5e267e162b1 https://raw.githubusercontent.com/yiisoft/yii-dev-panel/4875e39/LICENSE.md /opt/yii-dev-panel/LICENSE.md
+# Keep Vite preloads on the same origin as the application.
+RUN tar -xzf /tmp/panel.tar.gz -C /opt/yii-dev-panel --strip-components=1 \
+        --wildcards '*/bundle.js' '*/bundle.css' '*/assets/*.js' \
+    && sed -i 's|https://yiisoft.github.io/yii-dev-panel/|/_yii/|' /opt/yii-dev-panel/bundle.js \
+    && sed -i 's|https://yiisoft.github.io/yii-dev-panel/|/_yii/toolbar/|' /opt/yii-dev-panel/toolbar/bundle.js \
+    && for bundle in /opt/yii-dev-panel/assets/bootstrap-*.js /opt/yii-dev-panel/toolbar/assets/bootstrap-*.js; do \
+        sed -i 's/transformResponse:t=>t.data||\[\],providesTags:\["debug\/list"\]/transformResponse:panelEntries,providesTags:["debug\/list"]/' "$bundle" \
+        && grep -q 'transformResponse:panelEntries' "$bundle" \
+        && sed -i '1i import {panelEntries} from "/_yii/entries.js";' "$bundle" || exit 1; \
+    done \
+    && chmod 644 /opt/yii-dev-panel/LICENSE.md \
+    && rm /tmp/panel.tar.gz
+
+COPY container/dev/entries.js /opt/yii-dev-panel/entries.js
+
 ARG USER_ID=10001
 ARG GROUP_ID=10001
 ARG USER_NAME=appuser

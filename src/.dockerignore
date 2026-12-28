@@ -4,6 +4,7 @@
 # except:
 
 !/container/**/Caddyfile
+!/container/dev/entries.js
 !/config
 !/public
 !/src
