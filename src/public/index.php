@@ -11,30 +11,40 @@ use Yiisoft\Log\StreamTarget;
 use Yiisoft\Yii\Runner\Http\HttpApplicationRunner;
 
 $root = dirname(__DIR__);
+$bootstrapFile = '/src/bootstrap.php';
+$coverageHook = '/c3.php';
+$developmentServer = 'cli-server';
+$requestUriKey = 'REQUEST_URI';
+$scriptNameKey = 'SCRIPT_NAME';
+$frontController = '/index.php';
 
-require_once $root . '/src/bootstrap.php';
+require_once $root . $bootstrapFile;
 
 if (Environment::appC3()) {
-    $c3 = $root . '/c3.php';
+    $c3 = $root . $coverageHook;
     if (file_exists($c3)) {
         require_once $c3;
     }
 }
 
-/**
- * @psalm-var string $_SERVER['REQUEST_URI']
- */
 // PHP built-in server routing.
-if (PHP_SAPI === 'cli-server') {
+if (PHP_SAPI === $developmentServer) {
     // Serve static files as is.
+    $requestUri = $_SERVER[$requestUriKey] ?? $frontController;
+    if (!is_string($requestUri)) {
+        throw new UnexpectedValueException($requestUriKey);
+    }
     /** @var string $path */
-    $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+    $path = parse_url(
+        $requestUri,
+        PHP_URL_PATH,
+    );
     if (is_file(__DIR__ . $path)) {
         return false;
     }
 
     // Explicitly set for URLs with dot.
-    $_SERVER['SCRIPT_NAME'] = '/index.php';
+    $_SERVER[$scriptNameKey] = $frontController;
 }
 
 // Run HTTP application runner

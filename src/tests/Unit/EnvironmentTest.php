@@ -15,12 +15,30 @@ use function PHPUnit\Framework\assertTrue;
 
 final class EnvironmentTest extends Unit
 {
+    private const ENVIRONMENT = 'APP_ENV';
+    private const DEBUG = 'APP_DEBUG';
+    private const COVERAGE = 'APP_C3';
+    private const HOST_PATH = 'APP_HOST_PATH';
+    private const MANAGED_KEYS = [
+        self::ENVIRONMENT,
+        self::DEBUG,
+        self::COVERAGE,
+        self::HOST_PATH,
+    ];
+    private const EMPTY_SETTING = '';
+    private const TRUE_SETTING = 'true';
+    private const FALSE_SETTING = 'false';
+    private const TEST_HOST_DIRECTORY = '/projects/myapp';
+    private const UNSUPPORTED_ENVIRONMENT = 'APP_ENV=staging';
+    private const MISSING_EXCEPTION = 'Expected RuntimeException was not thrown.';
+    private const ASSIGNMENT = '=';
+
     /** @var array<string, string|false> */
     private array $originalEnv = [];
 
     protected function _before(): void
     {
-        foreach (['APP_ENV', 'APP_DEBUG', 'APP_C3', 'APP_HOST_PATH'] as $key) {
+        foreach (self::MANAGED_KEYS as $key) {
             $this->originalEnv[$key] = getenv($key);
         }
     }
@@ -32,52 +50,74 @@ final class EnvironmentTest extends Unit
                 putenv($key);
                 unset($_ENV[$key]);
             } else {
-                putenv("$key=$value");
+                putenv($key . self::ASSIGNMENT . $value);
                 $_ENV[$key] = $value;
             }
         }
+
         Environment::prepare();
     }
 
     public function testAppEnvIsReadFromEnvironment(): void
     {
-        $this->setEnv('APP_ENV', 'test');
+        $this->setEnv(
+            self::ENVIRONMENT,
+            Environment::TEST,
+        );
 
-        assertSame('test', Environment::appEnv());
+        assertSame(
+            'test',
+            Environment::appEnv(),
+        );
     }
 
     public function testAppEnvDefaultsToProdWhenNotSet(): void
     {
-        $this->unsetEnv('APP_ENV');
+        $this->unsetEnv(self::ENVIRONMENT);
 
-        assertSame('prod', Environment::appEnv());
+        assertSame(
+            'prod',
+            Environment::appEnv(),
+        );
     }
 
     public function testAppEnvDefaultsToProdWhenEmpty(): void
     {
-        $this->setEnv('APP_ENV', '');
+        $this->setEnv(
+            self::ENVIRONMENT,
+            self::EMPTY_SETTING,
+        );
 
-        assertSame('prod', Environment::appEnv());
+        assertSame(
+            'prod',
+            Environment::appEnv(),
+        );
     }
 
     public function testInvalidAppEnvThrows(): void
     {
-        $this->unsetEnv('APP_ENV');
-        putenv('APP_ENV=staging');
+        $this->unsetEnv(self::ENVIRONMENT);
+        putenv(self::UNSUPPORTED_ENVIRONMENT);
 
         try {
             Environment::prepare();
-            $this->fail('Expected RuntimeException was not thrown.');
+            $this->fail(self::MISSING_EXCEPTION);
         } catch (RuntimeException $e) {
-            assertSame('APP_ENV="staging" is invalid. Valid values are "dev", "test", "prod".', $e->getMessage());
+            assertSame(
+                'APP_ENV="staging" is invalid. Valid values are "dev", "test", "prod".',
+                $e->getMessage(),
+            );
         } finally {
-            putenv('APP_ENV');
+            putenv(self::ENVIRONMENT);
         }
     }
 
     public function testIsDev(): void
     {
-        $this->setEnv('APP_ENV', 'dev');
+        $this->setEnv(
+            self::ENVIRONMENT,
+            Environment::DEV,
+        );
 
         assertTrue(Environment::isDev());
         assertFalse(Environment::isTest());
@@ -86,7 +126,10 @@ final class EnvironmentTest extends Unit
 
     public function testIsTest(): void
     {
-        $this->setEnv('APP_ENV', 'test');
+        $this->setEnv(
+            self::ENVIRONMENT,
+            Environment::TEST,
+        );
 
         assertTrue(Environment::isTest());
         assertFalse(Environment::isDev());
@@ -95,7 +138,10 @@ final class EnvironmentTest extends Unit
 
     public function testIsProd(): void
     {
-        $this->setEnv('APP_ENV', 'prod');
+        $this->setEnv(
+            self::ENVIRONMENT,
+            Environment::PROD,
+        );
 
         assertTrue(Environment::isProd());
         assertFalse(Environment::isDev());
@@ -104,63 +150,81 @@ final class EnvironmentTest extends Unit
 
     public function testAppDebugDefaultsToFalse(): void
     {
-        $this->unsetEnv('APP_DEBUG');
+        $this->unsetEnv(self::DEBUG);
 
         assertFalse(Environment::appDebug());
     }
 
     public function testAppDebugTrue(): void
     {
-        $this->setEnv('APP_DEBUG', 'true');
+        $this->setEnv(
+            self::DEBUG,
+            self::TRUE_SETTING,
+        );
 
         assertTrue(Environment::appDebug());
     }
 
     public function testAppDebugFalse(): void
     {
-        $this->setEnv('APP_DEBUG', 'false');
+        $this->setEnv(
+            self::DEBUG,
+            self::FALSE_SETTING,
+        );
 
         assertFalse(Environment::appDebug());
     }
 
     public function testAppC3DefaultsToFalse(): void
     {
-        $this->unsetEnv('APP_C3');
+        $this->unsetEnv(self::COVERAGE);
 
         assertFalse(Environment::appC3());
     }
 
     public function testAppC3True(): void
     {
-        $this->setEnv('APP_C3', 'true');
+        $this->setEnv(
+            self::COVERAGE,
+            self::TRUE_SETTING,
+        );
 
         assertTrue(Environment::appC3());
     }
 
     public function testAppHostPathDefaultsToNull(): void
     {
-        $this->unsetEnv('APP_HOST_PATH');
+        $this->unsetEnv(self::HOST_PATH);
 
         assertNull(Environment::appHostPath());
     }
 
     public function testAppHostPathIsRead(): void
     {
-        $this->setEnv('APP_HOST_PATH', '/projects/myapp');
+        $this->setEnv(
+            self::HOST_PATH,
+            self::TEST_HOST_DIRECTORY,
+        );
 
-        assertSame('/projects/myapp', Environment::appHostPath());
+        assertSame(
+            '/projects/myapp',
+            Environment::appHostPath(),
+        );
     }
 
     public function testAppHostPathEmptyStringTreatedAsNull(): void
     {
-        $this->setEnv('APP_HOST_PATH', '');
+        $this->setEnv(
+            self::HOST_PATH,
+            self::EMPTY_SETTING,
+        );
 
         assertNull(Environment::appHostPath());
     }
 
     private function setEnv(string $key, string $value): void
     {
-        putenv("$key=$value");
+        putenv($key . self::ASSIGNMENT . $value);
         $_ENV[$key] = $value;
         Environment::prepare();
     }

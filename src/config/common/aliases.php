@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
+$rootLevels = 2;
+
 return [
-    '@root' => dirname(__DIR__, 2),
+    '@root' => dirname(
+        __DIR__,
+        $rootLevels,
+    ),
     '@src' => '@root/src',
     '@assets' => '@root/public/assets',
     '@assetsUrl' => '@baseUrl/assets',

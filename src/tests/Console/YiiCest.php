@@ -10,8 +10,10 @@ final class YiiCest
 {
     public function base(ConsoleTester $I): void
     {
+        $successExitCode = 0;
+        $consoleBanner = 'Yii Console';
         $I->runApp();
-        $I->canSeeResultCodeIs(0);
-        $I->seeInShellOutput('Yii Console');
+        $I->canSeeResultCodeIs($successExitCode);
+        $I->seeInShellOutput($consoleBanner);
     }
 }

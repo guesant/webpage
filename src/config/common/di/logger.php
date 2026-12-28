@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Psr\Log\LoggerInterface;
+use Yiisoft\Definitions\ArrayDefinition;
 use Yiisoft\Definitions\ReferencesArray;
 use Yiisoft\Log\Logger;
 use Yiisoft\Log\StreamTarget;
@@ -11,8 +12,8 @@ use Yiisoft\Log\StreamTarget;
 
 return [
     LoggerInterface::class => [
-        'class' => Logger::class,
-        '__construct()' => [
+        ArrayDefinition::CLASS_NAME => Logger::class,
+        ArrayDefinition::CONSTRUCTOR => [
             'targets' => ReferencesArray::from([
                 StreamTarget::class,
             ]),
