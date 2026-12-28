@@ -7,7 +7,15 @@ set -euo pipefail
 
 cd src
 
-install_php_dependencies
+if [[ ${1:-} == --use-installed ]]; then
+
+  shift
+
+else
+
+  install_php_dependencies
+
+fi
 
 export APP_ENV=test APP_DEBUG=false APP_C3=false
 
@@ -29,7 +37,7 @@ cleanup_test_database() {
 
 trap cleanup_test_database EXIT
 
-sudo -n "${test_compose[@]}" up --build --detach db
+sudo -n "${test_compose[@]}" up --build --detach --wait --wait-timeout 90 db
 
 run_test_container() {
 
@@ -40,6 +48,10 @@ run_test_container() {
 run_test_container php yii migrate:up --limit=5 --no-interaction
 
 run_test_container php tools/i18n-migration-fixture.php seed
+
+run_test_container php yii migrate:up --limit=3 --no-interaction
+
+run_test_container php tools/i18n-migration-fixture.php legacy-html
 
 run_test_container php yii migrate:up --no-interaction
 

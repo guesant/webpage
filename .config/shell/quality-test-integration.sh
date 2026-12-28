@@ -186,6 +186,30 @@ result=$(bash tools/release/run.sh release)
 
 [[ $result == 'release: skipped'* ]]
 
+if bash tools/release/run.sh verify-artifact >"$fixture/missing.log" 2>&1; then
+
+  printf '%s\n' 'The verifier accepted missing inputs.' >&2
+
+  exit 1
+
+fi
+
+grep -Fq 'archive or checksum missing' "$fixture/missing.log"
+
+printf 'damaged' >.build/yii3.tar.gz
+
+printf 'invalid' >.build/yii3.tar.gz.sha256
+
+if bash tools/release/run.sh verify-artifact >"$fixture/damaged.log" 2>&1; then
+
+  printf '%s\n' 'The verifier accepted a checksum mismatch.' >&2
+
+  exit 1
+
+fi
+
+grep -Fq 'archive checksum mismatch' "$fixture/damaged.log"
+
 bash .config/tasks/guest-clean.sh
 
 bash .config/tasks/guest-clean.sh

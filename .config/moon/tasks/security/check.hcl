@@ -8,7 +8,8 @@ tasks = {
       "unified:scan-semgrep",
     ]
     options = {
-      cache = false
+      runInCI = "always"
+      cache   = false
     }
   }
   "scan-gitleaks" = {

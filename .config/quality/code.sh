@@ -198,7 +198,7 @@ format() {
 
   if [[ $php_checks != --without-php && -f src/composer.json ]]; then
 
-    bash .config/tasks/yii.sh "format:$mode" || status=1
+    bash .config/tasks/yii-format.sh "$mode" || status=1
 
   fi
 
@@ -257,7 +257,7 @@ lint() {
 
   if [[ $php_checks != --without-php && -f src/composer.json ]]; then
 
-    bash .config/tasks/yii.sh lint || status=1
+    bash .config/tasks/yii-lint.sh || status=1
 
   fi
 
@@ -285,10 +285,12 @@ lint() {
 
   fi
 
-  # Codeception's suite actors repeat framework boilerplate.
+  # Ignore PHPDoc and mandatory namespace/PSR-15 signature tokens that create structural false positives.
   jscpd \
     --exit-code=1 \
+    --skip-comments \
     --ignore '**/mise/locks/**,**/tests/Support/**,**/tests/_output/**' \
+    --ignore-pattern 'App\\Web\\Admin|App\\Web\\Portal\\Locale|MiddlewareInterface|RequestHandlerInterface' \
     --reporters console,sarif \
     --output .build/reports/ci tatu .config .github \
     src/src src/config src/tests src/public/index.php || status=1

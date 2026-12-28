@@ -109,11 +109,15 @@ scan_trivy() (
 
   trivy convert --format spdx-json --output "$report_dir/dependencies.spdx.json" "$inventory" || result=1
 
+  cp -- "$inventory" "$report_dir/trivy.json"
+
   return "$result"
 
 )
 
 scan_semgrep() {
+
+  local result=0
 
   UV_PROJECT_ENVIRONMENT="$PWD/.cache/semgrep/venv" \
     uv run \
@@ -123,7 +127,9 @@ scan_semgrep() {
     --metrics off \
     --error \
     --config .config/quality/semgrep.yaml \
-    --sarif-output "$report_dir/semgrep.sarif" .
+    --sarif-output "$report_dir/semgrep.sarif" . || result=$?
+
+  return "$result"
 
 }
 

@@ -16,7 +16,7 @@ export PATH="$fixture/bin:$PATH"
 
 cat >"$fixture/bin/curl" <<'SH'
 #!/bin/sh
-exit 0
+exit "${CURL_STATUS:-0}"
 SH
 
 cat >"$fixture/bin/sha256sum" <<'SH'
@@ -50,6 +50,26 @@ test -z "$(find "$TMPDIR" -mindepth 1 -print -quit)"
 : >"$CALLS"
 
 sh .config/lima/provision/mise.sh .config/lima/toolchain.env
+
+test "$(cat "$CALLS")" = $'checksum\nextract\ninstall'
+
+test -z "$(find "$TMPDIR" -mindepth 1 -print -quit)"
+
+: >"$CALLS"
+
+touch "$fixture/mise.tar.gz"
+
+status=0
+
+CURL_STATUS=1 CHECKSUM_STATUS=42 sh .config/lima/provision/mise.sh .config/lima/toolchain.env "$fixture/mise" "$fixture/mise.tar.gz" || status=$?
+
+test "$status" -eq 42
+
+test "$(cat "$CALLS")" = checksum
+
+: >"$CALLS"
+
+CURL_STATUS=1 sh .config/lima/provision/mise.sh .config/lima/toolchain.env "$fixture/mise" "$fixture/mise.tar.gz"
 
 test "$(cat "$CALLS")" = $'checksum\nextract\ninstall'
 

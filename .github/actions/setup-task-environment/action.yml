@@ -1,6 +1,20 @@
 name: Set up task environment
 
-description: Install pinned Mise and restore Composer downloads
+description: Verify the pinned Mise archive and restore Composer downloads
+
+outputs:
+
+  installer-key:
+
+    description: Archive key to publish after successful verification
+
+    value: ${{ steps.installer.outputs.cache-hit != 'true' && steps.installer.outputs.cache-primary-key || '' }}
+
+  composer-key:
+
+    description: Download key to publish after successful verification
+
+    value: ${{ steps.composer.outputs.cache-hit != 'true' && steps.composer.outputs.cache-primary-key || '' }}
 
 runs:
 
@@ -8,16 +22,58 @@ runs:
 
   steps:
 
+    - name: Start dependency setup timer
+
+      id: timer
+
+      shell: bash
+
+      run: echo "started=$(date +%s)" >>"$GITHUB_OUTPUT"
+
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+      id: installer
+
+      if: github.event_name != 'workflow_dispatch'
+
+      with:
+
+        path: ${{ runner.temp }}/mise.tar.gz
+
+        key: ${{ runner.os }}-${{ runner.arch }}-mise-archive-v1-${{ hashFiles('.config/lima/toolchain.env', '.config/lima/provision/mise.sh') }}
+
     - name: Install pinned Mise
 
       shell: bash
 
       run: bash .config/github/setup-tools.sh
 
-    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+      id: composer
+
+      if: github.event_name != 'workflow_dispatch'
 
       with:
 
-        path: .cache/composer
+        path: .cache/composer/files
 
-        key: ${{ runner.os }}-${{ runner.arch }}-composer-${{ hashFiles('src/composer.lock', '.config/container/php.sh') }}
+        key: ${{ runner.os }}-${{ runner.arch }}-composer-files-v1-${{ hashFiles('src/composer.json', 'src/composer.lock', 'src/container/Containerfile', '.config/container/php.sh') }}
+
+    - name: Report dependency downloads
+
+      shell: bash
+
+      env:
+
+        SETUP_STARTED: ${{ steps.timer.outputs.started }}
+
+        INSTALLER_HIT: ${{ steps.installer.outputs.cache-hit }}
+
+        COMPOSER_HIT: ${{ steps.composer.outputs.cache-hit }}
+
+      run: |
+        printf 'Bootstrap and dependency restores took %ss.\n' "$(( $(date +%s) - SETUP_STARTED ))" >>"$GITHUB_STEP_SUMMARY"
+
+        printf 'Mise archive hit: %s. Composer file cache hit: %s.\n' \
+          "${INSTALLER_HIT:-miss}" "${COMPOSER_HIT:-miss}" >>"$GITHUB_STEP_SUMMARY"

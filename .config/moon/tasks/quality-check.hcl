@@ -2,19 +2,35 @@ tasks = {
   "quality-check" = {
     script = "true"
     deps = [
-      "unified:infrastructure-code-check",
-      "unified:license-check",
+      "unified:quality-required",
       "unified:verify",
-      "unified:yii-lint-check",
-      "unified:yii-format-check",
-      "unified:i18n-check",
     ]
     options = {
       cache = false
     }
   }
+  "quality-required" = {
+    script = "true"
+    deps = [
+      "unified:infrastructure-code-check",
+      "unified:license-check",
+      "unified:yii-lint-check",
+      "unified:yii-format-check",
+      "unified:i18n-check",
+    ]
+    options = {
+      runInCI = "always"
+      cache   = false
+    }
+  }
   "infrastructure-code-check" = {
     script = "bash .config/quality/record.sh check.log bash .config/quality/code.sh code:check --without-php --skip-renovate"
+    options = {
+      cache = false
+    }
+  }
+  "php-version-check" = {
+    script = "source .config/container/php.sh && cd src && check_php_dependencies"
     options = {
       cache = false
     }

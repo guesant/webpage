@@ -5,4 +5,8 @@ tasks = {
       cache = false
     }
   }
+  "ci-artifact" = {
+    extends = "verify-artifact"
+    deps    = ["unified:build"]
+  }
 }

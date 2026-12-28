@@ -234,9 +234,15 @@ class PhpVersionTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "major upgrade or downgrade"):
                     check_non_major(before, {"vendor/a": version})
 
+    def test_non_major_pins_development_branches(self):
+        self.assertEqual(
+            non_major_constraints({"vendor/a": "dev-main"}),
+            ["--with", "vendor/a:dev-main"],
+        )
+
     def test_non_major_rejects_unknown_versions(self):
         with self.assertRaisesRegex(ValueError, "Cannot determine major"):
-            non_major_constraints({"vendor/a": "dev-main"})
+            non_major_constraints({"vendor/a": "1.0.0-beta"})
 
     def test_automated_update_policy(self):
         now = datetime(2026, 12, 25, tzinfo=UTC)

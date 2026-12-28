@@ -38,6 +38,12 @@ jobs:
 
     timeout-minutes: 25
 
+    env:
+
+      MISE_LOCKED: "true"
+
+      MISE_DOWNLOAD_CACHE: "true"
+
     outputs:
 
       report_artifact_id: ${{ steps.reports.outputs.artifact-id }}
@@ -54,26 +60,84 @@ jobs:
 
       - uses: ./.github/actions/setup-task-environment # zizmor: ignore[self-repository]
 
-      - name: Check quality and security in parallel
+        id: environment
+
+      - name: Identify the hosted toolchain
 
         run: |
-          tasks=(quality-check security-check)
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            tasks=(validate-renovate "${tasks[@]}")
+          echo "RESTORE_STARTED=$(date +%s)" >>"$GITHUB_ENV"
+
+          printf 'CI_RUNTIME=%s-%s-%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "${ImageOS:-unknown}-${ImageVersion:-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT}" >>"$GITHUB_ENV"
+
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            echo 'MOON_FORCE=true' >>"$GITHUB_ENV"
           fi
-          ./tatu tasks moon --concurrency 3 exec --on-failure continue "${tasks[@]}"
 
-      - name: Test Yii3
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
 
-        run: ./tatu tasks test
+        id: verification
 
-      - name: Build Yii3
+        if: github.event_name != 'workflow_dispatch'
 
-        run: ./tatu tasks build
+        with:
 
-      - name: Verify Yii3 archive
+          path: ${{ runner.temp }}/verification
 
-        run: ./tatu tasks verify-artifact
+          key: moon-checks-v2-${{ env.CI_RUNTIME }}-${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.sha }}
+
+          restore-keys: |
+            moon-checks-v2-${{ env.CI_RUNTIME }}-
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+        id: downloads
+
+        if: github.event_name != 'workflow_dispatch'
+
+        with:
+
+          path: ~/.cache/mise/downloads-cas
+
+          key: ${{ runner.os }}-${{ runner.arch }}-mise-cas-v1-${{ hashFiles('.config/lima/toolchain.env') }}-${{ hashFiles('.config/mise/config.toml', '.config/mise/mise.lock') }}
+
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-mise-cas-v1-${{ hashFiles('.config/lima/toolchain.env') }}-
+
+      - name: Install locked tools
+
+        env:
+
+          DOWNLOAD_HIT: ${{ steps.downloads.outputs.cache-hit }}
+
+          RESULT_HIT: ${{ steps.verification.outputs.cache-hit }}
+
+        run: |
+          restore_seconds=$(( $(date +%s) - RESTORE_STARTED ))
+
+          ./tatu tasks moon --version
+
+          {
+            printf 'Moon and Mise cache lookup and transfer took %ss.\n\n' "$restore_seconds"
+            printf 'Locked tool installation took %ss.\n\n' "$SECONDS"
+            printf 'Mise download cache exact hit: %s. Moon baseline exact hit: %s.\n' "${DOWNLOAD_HIT:-miss}" "${RESULT_HIT:-miss}"
+            if [[ -d ~/.cache/mise/downloads-cas ]]; then
+              du -sh ~/.cache/mise/downloads-cas
+            fi
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Check quality, scan and test
+
+        id: validation
+
+        env:
+
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+
+        run: mise exec -- python -B .config/github/ci.py
+
+      - name: Build and verify Yii3 archive
+
+        run: mise exec -- moon exec ci-artifact
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
 
@@ -104,6 +168,48 @@ jobs:
           include-hidden-files: true
 
           if-no-files-found: ignore
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+        if: github.event_name == 'push' && steps.environment.outputs.installer-key != ''
+
+        with:
+
+          path: ${{ runner.temp }}/mise.tar.gz
+
+          key: ${{ steps.environment.outputs.installer-key }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+        if: github.event_name == 'push' && steps.environment.outputs.composer-key != ''
+
+        with:
+
+          path: .cache/composer/files
+
+          key: ${{ steps.environment.outputs.composer-key }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+        if: github.event_name == 'push' && steps.downloads.outputs.cache-hit != 'true'
+
+        with:
+
+          path: ~/.cache/mise/downloads-cas
+
+          key: ${{ steps.downloads.outputs.cache-primary-key }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+
+        if: >-
+          github.event_name == 'push' && steps.verification.outputs.cache-hit != 'true' &&
+          steps.validation.outputs.baseline == 'ready'
+
+        with:
+
+          path: ${{ runner.temp }}/verification
+
+          key: ${{ steps.verification.outputs.cache-primary-key }}
 
   dependency-review:
 

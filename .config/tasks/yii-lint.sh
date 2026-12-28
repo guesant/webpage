@@ -13,18 +13,27 @@ if [[ ${1:-} != --use-installed ]]; then
 
 fi
 
-git ls-files -z --cached --others --exclude-standard --deduplicate -- '*.php' |
-  while IFS= read -r -d '' file; do
+php_sources() {
 
-    if [[ -f $file ]]; then
+  git ls-files -z --cached --others --exclude-standard --deduplicate -- '*.php' |
+    while IFS= read -r -d '' file; do
 
-      printf '%s\0' "$file"
+      if [[ -f $file ]]; then
 
-    fi
+        printf '%s\0' "$file"
 
-  done |
-  run_php_container xargs -0 -r -n 1 php -l
+      fi
 
-run_php_container php -l yii
+    done
+
+  printf 'yii\0'
+
+}
+
+php_sources | run_php_container xargs -0 -r -n 1 php -l
+
+run_php_container php tools/literal-check.php --self-test
+
+php_sources | run_php_container php tools/literal-check.php
 
 run_php_container php vendor/bin/psalm --no-cache --no-progress

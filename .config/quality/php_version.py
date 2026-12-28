@@ -124,6 +124,9 @@ def numeric_version(version):
 def non_major_constraints(versions):
     constraints = []
     for name, version in sorted(versions.items()):
+        if version.startswith("dev-"):
+            constraints.extend(["--with", f"{name}:{version}"])
+            continue
         major = numeric_version(version)[0]
         constraints.extend(["--with", f"{name}:>={version},<{major + 1}.0.0"])
     return constraints

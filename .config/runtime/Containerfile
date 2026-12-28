@@ -1,0 +1,5 @@
+FROM python:3.13-slim-bookworm
+WORKDIR /runtime-monitor
+COPY .config/runtime/disarm.py /runtime-monitor/disarm.py
+USER 10001:10001
+ENTRYPOINT ["python", "/runtime-monitor/disarm.py"]

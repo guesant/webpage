@@ -6,6 +6,6 @@ bin_dir="$RUNNER_TEMP/unified-bin"
 
 mkdir -p -- "$bin_dir"
 
-sh .config/lima/provision/mise.sh .config/lima/toolchain.env "$bin_dir/mise"
+sh .config/lima/provision/mise.sh .config/lima/toolchain.env "$bin_dir/mise" "$RUNNER_TEMP/mise.tar.gz"
 
 printf '%s\n' "$bin_dir" >>"${GITHUB_PATH:?}"

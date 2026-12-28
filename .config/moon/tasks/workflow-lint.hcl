@@ -1,8 +1,15 @@
 tasks = {
   "validate-renovate" = {
     script = "bash .config/github/workflow-lint.sh --renovate-only"
+    env = {
+      VERIFICATION_RUNTIME = "$CI_RUNTIME"
+    }
+    inputs = [
+      "@group(verification-runtime)",
+      ".github/renovate.json",
+    ]
     options = {
-      cache    = false
+      cache    = true
       priority = "high"
     }
   }

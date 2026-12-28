@@ -80,7 +80,37 @@ verify_artifact() {
 
   run_composer check-platform-reqs --no-dev
 
-  APP_ENV=prod APP_DEBUG=false run_php_container php yii hello
+  APP_ENV=prod APP_DEBUG=false run_php_container php yii list --raw
+
+  local catalog_check
+
+  catalog_check=$(cat <<'PHP'
+    require "vendor/autoload.php";
+    $registry = new App\I18n\LocaleRegistry();
+    $source = new Yiisoft\Translator\Message\Php\MessageSource(getcwd() . "/config/common/messages");
+    $translator = new Yiisoft\Translator\Translator("und", App\I18n\LocaleRegistry::FALLBACK);
+    $translator->addCategorySources(new Yiisoft\Translator\CategorySource("app", $source, new Yiisoft\Translator\IntlMessageFormatter()));
+    if ($translator->translate("errors.not_found") === "errors.not_found") {
+        throw new RuntimeException("Missing fallback translation");
+    }
+    foreach (glob("config/common/messages/*/app.php") as $file) {
+        $messages = require $file;
+        $locale = basename(dirname($file));
+        if (!is_array($messages) || $messages === []) {
+            throw new RuntimeException("Empty application catalog: " . $locale);
+        }
+        foreach ($messages as $pattern) {
+            new MessageFormatter($locale, $pattern);
+        }
+        $checked[$locale] = true;
+    }
+    if (array_diff($registry->supported(), array_keys($checked ?? [])) !== []) {
+        throw new RuntimeException("Missing application catalogs");
+    }
+PHP
+  )
+
+  run_php_container php -r "$catalog_check"
 
 }
 
