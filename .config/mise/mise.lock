@@ -186,10 +186,10 @@ backend = "npm:prettier"
 specifiers = ["3.10.3"]
 
 [[tools."npm:stylelint"]]
-version = "18.2.0"
-aube = { path = "locks/npm-stylelint/18.2.0", digest = "sha256:4483207ce2dd3636a2166eb5998cb74303d14e2d0a347a78036cfb94917450b0" }
+version = "18.3.0"
+aube = { path = "locks/npm-stylelint/18.3.0", digest = "sha256:dfbf6568e724c7fdbb83faa2bbc0052536c1c24ef6a61812e0c0c1e65c95001d" }
 backend = "npm:stylelint"
-specifiers = ["18.2.0"]
+specifiers = ["18.3.0"]
 
 [tools."npm:stylelint".provenance]
 repository = "github.com/stylelint/stylelint"
