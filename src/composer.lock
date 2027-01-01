@@ -345,7 +345,8 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00"
+            "time": "2019-01-08T18:20:26+00:00",
+            "published-time": "2019-03-25T15:31:44+00:00"
         },
         {
             "name": "psr/http-factory",
@@ -923,7 +924,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-09-16T14:15:10+00:00",
+            "published-time": "2026-11-04T11:25:36+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -2866,7 +2868,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-11-24T11:25:10+00:00"
+            "time": "2026-11-24T11:25:10+00:00",
+            "published-time": "2026-11-24T11:25:25+00:00"
         },
         {
             "name": "yiisoft/html",
@@ -4711,20 +4714,20 @@
         },
         {
             "name": "yiisoft/yii-console",
-            "version": "2.4.2",
+            "version": "2.4.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/yiisoft/yii-console.git",
-                "reference": "d03e618c542b8908fce91be7f34969040f548506"
+                "reference": "9ca37ea0dc96398a808658bd1b9df07e9a5c269d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii-console/zipball/d03e618c542b8908fce91be7f34969040f548506",
-                "reference": "d03e618c542b8908fce91be7f34969040f548506",
+                "url": "https://api.github.com/repos/yiisoft/yii-console/zipball/9ca37ea0dc96398a808658bd1b9df07e9a5c269d",
+                "reference": "9ca37ea0dc96398a808658bd1b9df07e9a5c269d",
                 "shasum": ""
             },
             "require": {
-                "php": "8.0 - 8.5",
+                "php": "8.0 - 8.6",
                 "psr/container": "^1.0 || ^2.0",
                 "psr/event-dispatcher": "^1.0",
                 "psr/log": "^1.0 || ^2.0 || ^3.0",
@@ -4734,8 +4737,12 @@
             },
             "require-dev": {
                 "bamarni/composer-bin-plugin": "^1.8.3",
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "phpstan/phpstan": "^2.4",
                 "phpunit/phpunit": "^9.6.22",
-                "rector/rector": "^2.0.11",
+                "rector/rector": "^2.6.7",
+                "shipmonk/composer-dependency-analyser": "^1.8",
+                "yiisoft/code-style": "^1.1",
                 "yiisoft/config": "^1.5",
                 "yiisoft/di": "^1.2.1",
                 "yiisoft/test-support": "^3.0.2"
@@ -4790,7 +4797,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2025-12-20T05:15:30+00:00"
+            "time": "2026-12-24T17:26:20+00:00",
+            "published-time": "2026-12-24T17:26:55+00:00"
         },
         {
             "name": "yiisoft/yii-event",
